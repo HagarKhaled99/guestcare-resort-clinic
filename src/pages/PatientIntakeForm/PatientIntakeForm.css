@@ -1,0 +1,710 @@
+
+.intake-page {
+  --muted: var(--ink-muted);
+  max-width: 1050px;
+  margin: 0 auto;
+  padding: 28px;
+  color: var(--ink);
+  font-family: Inter, Arial, sans-serif;
+}
+
+.intake-page * {
+  box-sizing: border-box;
+}
+
+.intake-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 24px;
+}
+
+.intake-eyebrow {
+  color: var(--lagoon);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.intake-header h1 {
+  margin: 7px 0;
+  font-size: 28px;
+}
+
+.intake-header p {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.intake-language {
+  padding: 11px 14px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.intake-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 15px;
+  padding: 24px;
+  margin-bottom: 18px;
+  box-shadow: 0 4px 18px rgba(27, 49, 82, .035);
+}
+
+.intake-card h2 {
+  font-size: 16px;
+  margin: 0 0 20px;
+  line-height: 1.6;
+}
+
+.intake-patient-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.intake-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.intake-field span {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--lagoon);
+}
+
+.intake-field input,
+.intake-field select,
+.intake-detail {
+  width: 100%;
+  min-height: 42px;
+  padding: 10px 12px;
+  border: 1px solid var(--lagoon-soft);
+  border-radius: 9px;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-size: 12px;
+}
+
+.intake-field input:focus,
+.intake-field select:focus,
+.intake-detail:focus {
+  outline: none;
+  border-color: var(--lagoon);
+  box-shadow: 0 0 0 3px rgba(52, 120, 246, .1);
+}
+
+.intake-question {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 14px;
+  padding: 15px 0;
+  border-top: 1px solid var(--lagoon-soft);
+}
+
+.intake-question-text {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.intake-number {
+  display: grid;
+  place-items: center;
+  flex: 0 0 27px;
+  height: 27px;
+  border-radius: 8px;
+  background: var(--lagoon-soft);
+  color: var(--lagoon);
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.intake-options {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.intake-options label {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.intake-options input {
+  accent-color: var(--lagoon);
+  cursor: pointer;
+}
+
+.intake-detail {
+  grid-column: 1 / -1;
+}
+
+.intake-signature-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 18px;
+}
+
+.intake-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin: 24px 0;
+}
+
+.intake-actions button {
+  padding: 12px 19px;
+  border-radius: 9px;
+  font-size: 12px;
+  font-weight: 750;
+  cursor: pointer;
+}
+
+.intake-secondary {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--lagoon);
+}
+
+.intake-primary {
+  border: 1px solid var(--lagoon);
+  background: var(--lagoon);
+  color: white;
+}
+
+.intake-preview-note {
+  color: var(--palm-ink);
+  font-size: 12px;
+}
+
+.intake-footer {
+  display: flex;
+  justify-content: center;
+  padding: 18px;
+  color: var(--muted);
+  font-size: 10px;
+  text-align: center;
+}
+
+@media (max-width: 650px) {
+  .intake-page {
+    padding: 16px 10px;
+  }
+
+  .intake-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .intake-header h1 {
+    font-size: 23px;
+  }
+
+  .intake-card {
+    padding: 17px 13px;
+  }
+
+  .intake-patient-grid,
+  .intake-signature-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .intake-question {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .intake-options {
+    padding-inline-start: 36px;
+  }
+
+  .intake-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .intake-actions button:last-child {
+    grid-column: 1 / -1;
+  }
+}
+
+@media print {
+  @page {
+    size: A4;
+    margin: 12mm;
+  }
+
+  .intake-page {
+    max-width: none;
+    padding: 0;
+    color: var(--ink);
+  }
+
+  .no-print,
+  .intake-actions {
+    display: none !important;
+  }
+
+  .intake-header {
+    margin-bottom: 15px;
+  }
+
+  .intake-header h1 {
+    font-size: 21px;
+  }
+
+  .intake-card {
+    padding: 12px;
+    margin-bottom: 10px;
+    border: 1px solid var(--line);
+    box-shadow: none;
+    break-inside: avoid;
+  }
+
+  .intake-question {
+    padding: 8px 0;
+    break-inside: avoid;
+  }
+
+  .intake-field input,
+  .intake-field select,
+  .intake-detail {
+    background: white;
+    color: black;
+    border: 1px solid var(--line-strong);
+  }
+
+  .intake-footer {
+    border-top: 1px solid var(--line-strong);
+  }
+}
+
+/* ===== Phase 2 (TA comment 2): modes, mandatory answers, professional print ===== */
+.print-only { display: none; }
+.intake-controls { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.intake-mode { display: inline-flex; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
+.intake-mode button { padding: 10px 14px; border: 0; background: var(--surface); color: var(--ink); font-weight: 600; cursor: pointer; }
+.intake-mode button.active { background: var(--lagoon); color: var(--surface); }
+.intake-line { min-height: 30px; border-bottom: 1px solid var(--line-strong); }
+.intake-line.tall { min-height: 46px; }
+.intake-tick-row { display: flex; align-items: center; gap: 8px; font-size: 13px; }
+.intake-box { display: inline-block; width: 16px; height: 16px; border: 1.5px solid var(--lagoon); border-radius: 3px; margin-inline-start: 10px; }
+.intake-specify { grid-column: 1 / -1; display: flex; gap: 10px; align-items: flex-end; font-size: 12px; color: var(--lagoon); }
+.intake-specify .intake-line { flex: 1; min-height: 22px; }
+.intake-question.missing { background: var(--surface-sunken); border-radius: 8px; padding-inline: 8px; }
+.intake-question .intake-detail { grid-column: 1 / -1; }
+.intake-errors { margin: 0 0 16px; padding: 14px 18px; border-radius: 12px; background: var(--danger-soft); color: var(--danger-ink); font-size: 13px; }
+.intake-errors ul { margin: 6px 0 0; padding-inline-start: 18px; }
+.intake-saved { margin: 0 0 16px; padding: 12px 16px; border-radius: 12px; background: var(--palm-soft); color: var(--palm-ink); font-size: 13px; }
+.intake-warning { margin: 0 0 6px; color: var(--sun-ink); font-weight: 600; font-size: 13px; }
+.intake-suggestion { margin: 0; font-size: 13px; }
+
+@media print {
+  .print-only { display: block; }
+  .intake-print-header { display: flex; justify-content: space-between; align-items: flex-end; padding-bottom: 8px; margin-bottom: 10px; border-bottom: 2px solid var(--line-strong); }
+  .intake-print-header strong { display: block; font-size: 20px; }
+  .intake-print-header span { font-size: 11px; }
+  .intake-form-number { display: flex; flex-direction: column; align-items: flex-end; gap: 2px; font-size: 11px; }
+  .intake-instruction { margin: 0 0 10px; font-weight: 700; font-size: 12px; }
+  .intake-card h2 { margin-bottom: 6px; font-size: 13px; text-transform: uppercase; letter-spacing: .5px; }
+  .intake-section { break-inside: auto; }
+  .intake-number { background: none; color: var(--ink); border: 1px solid var(--line-strong); }
+  .intake-signature { break-inside: avoid; }
+  @page { margin: 12mm 12mm 16mm; @bottom-right { content: "Page " counter(page) " / " counter(pages); font-size: 9px; color: #444; } }
+}
+
+/* ---- Consistent look: same font, margins and colours as the other pages (print layout unchanged) ---- */
+.intake-page { padding: 0; max-width: none; font-family: inherit; }
+.intake-header h1 { font-size: 24px; font-weight: 800; letter-spacing: -0.02em; }
+.intake-eyebrow { color: var(--primary); }
+.intake-mode button.active { background: var(--primary); }
+.intake-primary { background: var(--primary); border-color: var(--primary); }
+
+/* ---- Linked with Patient Records: a form for one patient ---- */
+.intake-hint { margin: 4px 0 10px; color: var(--ink-muted); font-size: 13.5px; }
+.intake-hint a { color: var(--lagoon); font-weight: 600; text-decoration: underline; }
+.intake-line.is-filled { display: flex; align-items: flex-end; min-height: 26px; padding: 0 4px 2px; font-weight: 600; color: var(--ink); }
+.intake-box.is-ticked { background: var(--ink); box-shadow: inset 0 0 0 3px var(--surface); }
+@media print { .intake-box.is-ticked { background: #000 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
+
+/* ---- Print fixes: header fits the page, a section that continues on the next page keeps its frame ---- */
+@media print {
+  .intake-page { width: auto; max-width: 100%; overflow: visible; background: #fff; }
+  .intake-print-header { gap: 16px; background: none; }
+  .intake-print-header > div:first-child { min-width: 0; }
+  .intake-form-number { flex-shrink: 0; text-align: end; white-space: nowrap; }
+  .intake-card { -webkit-box-decoration-break: clone; box-decoration-break: clone; border-radius: 8px; background: #fff; }
+  .intake-card h2 { break-after: avoid; }
+}
+
+/* ---------- Scan completed form (AI suggestions, checked by the nurse) ---------- */
+.intake-scan-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 14px;
+  border: 1px solid var(--lagoon);
+  border-radius: 10px;
+  background: var(--lagoon-soft);
+  color: var(--lagoon-ink);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 750;
+  cursor: pointer;
+}
+
+.intake-scan h2,
+.intake-scan-summary h2 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.intake-scan-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 12px;
+}
+
+.intake-scan-file {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1 1 260px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.intake-scan-file input {
+  padding: 10px;
+  border: 1px dashed var(--line-strong);
+  border-radius: 10px;
+  background: var(--surface-sunken);
+  color: var(--ink);
+  font: inherit;
+}
+
+.intake-scan-row button,
+.intake-scan-flag button,
+.intake-scan-toolbar button {
+  padding: 10px 16px;
+  border-radius: 9px;
+  font-size: 12px;
+  font-weight: 750;
+  cursor: pointer;
+}
+
+.intake-scan-row button:disabled,
+.intake-scan-flag button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.intake-scan-privacy {
+  margin: 0 0 14px;
+  font-size: 12px;
+  color: var(--sun-ink);
+}
+
+.intake-scan-error {
+  margin: 12px 0 0;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: var(--danger-soft);
+  color: var(--danger-ink);
+  font-size: 13px;
+}
+
+.intake-signed {
+  max-width: 220px;
+  margin-top: 10px;
+}
+
+.intake-signed input {
+  padding: 9px 10px;
+  border: 1px solid var(--line-strong);
+  border-radius: 9px;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+}
+
+/* Highlighted answers: yellow = unclear, red = nothing read */
+.intake-question.scan-unclear,
+.intake-question.scan-empty {
+  padding-left: 14px;
+  padding-right: 14px;
+  border-radius: 8px;
+}
+
+.intake-question.scan-unclear {
+  background: var(--sun-soft);
+  box-shadow: inset 4px 0 0 var(--sun);
+}
+
+.intake-question.scan-empty {
+  background: var(--danger-soft);
+  box-shadow: inset 4px 0 0 var(--danger);
+}
+
+.intake-scan-flag {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 8px;
+  font-size: 12px;
+  font-weight: 650;
+  color: var(--ink);
+}
+
+/* Scan on the left, form on the right */
+.intake-page.with-scan {
+  max-width: 1500px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  column-gap: 24px;
+  align-items: start;
+}
+
+.intake-page.with-scan > * {
+  grid-column: 2;
+}
+
+.intake-page.with-scan > .intake-scan-preview {
+  grid-column: 1;
+  grid-row: 1 / span 40;
+  position: sticky;
+  top: 12px;
+  height: calc(100vh - 24px);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.intake-scan-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.intake-scan-toolbar strong {
+  flex: 1 1 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 13px;
+}
+
+.intake-scan-view {
+  flex: 1;
+  overflow: auto;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface-sunken);
+}
+
+.intake-scan-view img {
+  display: block;
+  width: 100%;
+  transition: transform 0.2s ease;
+}
+
+.intake-scan-view.is-zoomed img {
+  width: 200%;
+}
+
+.intake-scan-view iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+@media (max-width: 980px) {
+  .intake-page.with-scan {
+    display: block;
+  }
+
+  .intake-page.with-scan > .intake-scan-preview {
+    position: static;
+    height: 60vh;
+    margin-bottom: 18px;
+  }
+}
+
+@media print {
+  .intake-scan-button { display: none; }
+}
+
+/* Shown after "New patient" → Save: the patient was added, the intake form is next */
+.intake-new {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+  padding: 12px 16px;
+  border-radius: 12px;
+  border-left: 4px solid var(--palm);
+  background: var(--surface);
+  box-shadow: var(--shadow-sm, 0 1px 2px rgba(0, 0, 0, 0.06));
+}
+
+.intake-new p {
+  margin: 0;
+}
+
+.intake-new-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+/* ---- Several pages / photos of one form ---- */
+.intake-scan-files {
+  display: grid;
+  gap: 6px;
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.intake-scan-files li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+}
+
+.intake-scan-page {
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.intake-scan-name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.intake-scan-size {
+  color: var(--ink-muted);
+  font-size: 13px;
+}
+
+.intake-scan-files button {
+  width: 30px;
+  height: 30px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.intake-scan-files button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.intake-scan-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+.intake-scan-tabs button {
+  padding: 6px 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.intake-scan-tabs button.active {
+  border-color: var(--lagoon);
+  background: var(--lagoon);
+  color: var(--on-lagoon);
+}
+
+/* ---- Personal part read from the scanned form ---- */
+.intake-scan-personal {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+
+.intake-scan-personal h3 {
+  margin: 0 0 12px;
+  font-size: 16px;
+}
+
+.intake-scan-personal h3 small {
+  color: var(--ink-muted);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.intake-scan-personal input {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.intake-scan-register {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 14px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: var(--sun-soft);
+  color: var(--sun-ink);
+}
+
+.intake-scan-register p {
+  flex: 1 1 320px;
+  margin: 0;
+}
+
+/* Forms the patients filled in the app – to review (clinical feedback, Dec 2026) */
+.intake-review { margin-bottom: 16px; padding: 14px 16px; }
+.intake-review h2 { font-size: 16px; display: flex; gap: 8px; align-items: center; margin: 0 0 4px; }
+.intake-review-hint, .intake-review-msg { font-size: 13px; color: var(--ink-muted); margin: 0 0 8px; }
+.intake-review ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.intake-review li { display: flex; justify-content: space-between; gap: 12px; align-items: center; border-top: 1px solid var(--line); padding-top: 8px; }
+.intake-review li p { margin: 2px 0 0; font-size: 13px; }
+.intake-review-warning { color: var(--danger-ink); }

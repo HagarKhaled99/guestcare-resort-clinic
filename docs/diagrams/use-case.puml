@@ -1,0 +1,72 @@
+@startuml use-case
+' Use case diagram – Resort Clinic System (owner: Hagar)
+' Render: https://www.plantuml.com/plantuml or the VS Code "PlantUML" extension, export as PNG next to this file.
+left to right direction
+skinparam packageStyle rectangle
+
+actor Doctor
+actor Nurse
+actor Patient
+actor "Guest\n(no account)" as Guest
+
+rectangle "Resort Clinic System" {
+  usecase "Log in / log out" as UC_Login
+  usecase "View dashboard" as UC_Dash
+  usecase "Register / edit patient" as UC_Patient
+  usecase "Check guest in / out of\nroom account" as UC_Account
+  usecase "View patient record\nand visit history" as UC_Record
+  usecase "Record vital signs" as UC_Vitals
+  usecase "Create visit\n(diagnosis, classification)" as UC_Enc
+  usecase "Prescribe medication\n(stock decreases)" as UC_Rx
+  usecase "Add / adjust medication stock" as UC_Stock
+  usecase "Schedule follow-up" as UC_FU
+  usecase "Book appointment" as UC_Book
+  usecase "Confirm / decline booking" as UC_Confirm
+  usecase "Start visit from follow-up" as UC_Start
+  usecase "Report emergency" as UC_Emerg
+  usecase "Acknowledge / update emergency" as UC_Ack
+  usecase "Print multilingual intake form" as UC_Form
+  usecase "Enter intake answers" as UC_Answers
+  usecase "Monthly statistics and report" as UC_Stats
+  usecase "View own appointments" as UC_Own
+}
+
+Doctor --> UC_Login
+Doctor --> UC_Dash
+Doctor --> UC_Patient
+Doctor --> UC_Record
+Doctor --> UC_Vitals
+Doctor --> UC_Enc
+Doctor --> UC_FU
+Doctor --> UC_Ack
+Doctor --> UC_Form
+Doctor --> UC_Stats
+Doctor --> UC_Start
+
+Nurse --> UC_Login
+Nurse --> UC_Dash
+Nurse --> UC_Patient
+Nurse --> UC_Account
+Nurse --> UC_Record
+Nurse --> UC_Vitals
+Nurse --> UC_Stock
+Nurse --> UC_FU
+Nurse --> UC_Confirm
+Nurse --> UC_Start
+Nurse --> UC_Emerg
+Nurse --> UC_Form
+Nurse --> UC_Answers
+
+Patient --> UC_Login
+Patient --> UC_Book
+Patient --> UC_Own
+Patient --> UC_Emerg
+
+Guest --> UC_Emerg
+
+UC_Enc ..> UC_Rx : <<extend>>
+UC_Enc ..> UC_FU : <<extend>>
+UC_Start ..> UC_Enc : <<include>>
+UC_Patient ..> UC_Account : <<extend>>
+UC_Book ..> UC_Confirm : <<include>>
+@enduml

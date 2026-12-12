@@ -1,0 +1,255 @@
+/* ===========================================================
+   Resort Clinic design system – theme for every page.
+   Tokens come from the team's design system (tokens.json):
+   Day theme (default) and Night shift (data-theme="dark" on <html>).
+   Use the tokens in your own CSS, e.g.  color: var(--lagoon);
+   Colour roles: shell = page · surface = cards · line = borders · ink = text
+   lagoon = brand blue · sun = warm accent · danger = emergencies/allergies/expired
+   palm = success · orchid = low stock. Every "-soft" is a ground, every "-ink" text on it.
+   =========================================================== */
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Figtree:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans+Arabic:wght@400;600&display=swap');
+
+:root, [data-theme="light"] {
+  --shell: #f4f6f9;
+  --surface: #ffffff;
+  --surface-sunken: #eef1f5;
+  --line: #e3e7ee;
+  --line-strong: #7f8a9c;
+  --ink: #1c2533;
+  --ink-muted: #566070;
+  --lagoon: #2f5fa3;
+  --on-lagoon: #ffffff;
+  --lagoon-soft: #e5edf8;
+  --lagoon-ink: #244a80;
+  --lagoon-deep: #1f2a3c;
+  --on-deep: #eef3f1;
+  --on-deep-muted: #a9b6c8;
+  --sun: #d9ac62;
+  --on-sun: #2a1d05;
+  --sun-soft: #f8eedb;
+  --sun-ink: #6f4e17;
+  --danger: #b8473f;
+  --on-danger: #ffffff;
+  --danger-soft: #f8e6e2;
+  --danger-ink: #93332c;
+  --palm: #2e7a4f;
+  --on-palm: #ffffff;
+  --palm-soft: #e2f1e7;
+  --palm-ink: #23603d;
+  --orchid: #6c4596;
+  --orchid-soft: #ece3f5;
+  --orchid-ink: #58377d;
+  --focus: #2f5fa3;
+  --shadow-card: 0 1px 2px rgba(28, 37, 51, 0.06), 0 4px 14px rgba(28, 37, 51, 0.05);
+  --shadow-pop: 0 12px 32px rgba(31, 42, 60, 0.16);
+  --shadow-alarm: 0 0 0 4px rgba(184, 71, 63, 0.18);
+}
+
+/* Night shift – for the doctor on call at night */
+[data-theme="dark"] {
+  --shell: #10151d;
+  --surface: #18202b;
+  --surface-sunken: #212b38;
+  --line: #2e3a4a;
+  --line-strong: #6d7d93;
+  --ink: #eef3f1;
+  --ink-muted: #a9b4c3;
+  --lagoon: #8db0e0;
+  --on-lagoon: #10203a;
+  --lagoon-soft: #1f2f4a;
+  --lagoon-ink: #b3cbee;
+  --lagoon-deep: #121a26;
+  --on-deep: #dbe6e3;
+  --on-deep-muted: #8aa29e;
+  --sun: #e3bf7c;
+  --on-sun: #2a1d05;
+  --sun-soft: #3a2e16;
+  --sun-ink: #e8c98f;
+  --danger: #ea8a80;
+  --on-danger: #2b0605;
+  --danger-soft: #3d1a18;
+  --danger-ink: #f0b0a8;
+  --palm: #7ccb98;
+  --on-palm: #0f2418;
+  --palm-soft: #18301f;
+  --palm-ink: #a6dcb8;
+  --orchid: #c7a3e8;
+  --orchid-soft: #2c2140;
+  --orchid-ink: #dcc4f2;
+  --focus: #b3cbee;
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-pop: 0 12px 32px rgba(0, 0, 0, 0.55);
+  --shadow-alarm: 0 0 0 4px rgba(234, 138, 128, 0.25);
+  color-scheme: dark;
+}
+
+:root {
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --radius-pill: 999px;
+  --font-display: "Fraunces", Georgia, serif;
+  --font-sans: "Figtree", "IBM Plex Sans Arabic", system-ui, sans-serif;
+  --font-arabic: "IBM Plex Sans Arabic", "Figtree", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+  --sidebar-width: 248px;
+}
+
+/* Older names used in the page stylesheets – they point to the design tokens.
+   Repeated on [data-theme] so a part of the page with its own theme (the login page) gets its own values. */
+:root, [data-theme] {
+  --primary: var(--lagoon);
+  --primary-dark: var(--lagoon-ink);
+  --primary-soft: var(--lagoon-soft);
+  --accent: var(--sun);
+  --accent-soft: var(--sun-soft);
+  --success: var(--palm);
+  --success-soft: var(--palm-soft);
+  --info: var(--lagoon);
+  --info-soft: var(--lagoon-soft);
+  --bg: var(--shell);
+  --border: var(--line);
+  --text: var(--ink);
+  --text-muted: var(--ink-muted);
+  --radius: var(--radius-lg);
+  --shadow: var(--shadow-card);
+}
+
+/* Printing always uses the Day colours (paper is white) */
+@media print {
+  [data-theme="dark"] {
+    --shell: #ffffff; --surface: #ffffff; --surface-sunken: #eef1f5; --line: #e3e7ee; --line-strong: #7f8a9c;
+    --ink: #1c2533; --ink-muted: #566070; --lagoon: #2f5fa3; --on-lagoon: #ffffff; --lagoon-soft: #e5edf8;
+    --lagoon-ink: #244a80; --lagoon-deep: #1f2a3c; --sun: #d9ac62; --sun-soft: #f8eedb; --sun-ink: #6f4e17;
+    --danger: #b8473f; --danger-soft: #f8e6e2; --danger-ink: #93332c; --palm: #2e7a4f; --palm-soft: #e2f1e7;
+    --palm-ink: #23603d; --orchid: #6c4596; --orchid-soft: #ece3f5; --orchid-ink: #58377d;
+    color-scheme: light;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.45;
+  background: var(--shell);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+}
+
+[dir="rtl"], :lang(ar) {
+  font-family: var(--font-arabic);
+}
+
+h1, h2, h3, h4, p {
+  margin: 0;
+}
+
+/* Page and card titles use the warm display face (Fraunces) */
+h1, h2, h3 {
+  font-family: var(--font-display);
+  font-weight: 600 !important;
+  letter-spacing: -0.01em;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+input, select, textarea {
+  background-color: var(--surface);
+  border-color: var(--line-strong);
+}
+
+/* Room IDs, batch numbers and form numbers */
+code, .mono {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+/* ---------- Reusable pieces (anyone can use these classes) ---------- */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 0 16px;
+  border-radius: var(--radius-md);
+  border: 1px solid transparent;
+  font: 600 14px/1 var(--font-sans);
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s, color 0.15s;
+  white-space: nowrap;
+}
+.btn-primary { background: var(--lagoon); color: var(--on-lagoon); }
+.btn-primary:hover { background: var(--lagoon-ink); }
+.btn-outline { background: var(--surface); color: var(--ink); border-color: var(--line-strong); }
+.btn-outline:hover { border-color: var(--lagoon); color: var(--lagoon); }
+.btn-danger { background: var(--danger); color: var(--on-danger); }
+.btn-danger:hover { background: var(--danger-ink); }
+.btn-sun { background: var(--sun); color: var(--on-sun); }
+.btn-sm { min-height: 32px; padding: 0 12px; font-size: 13px; border-radius: 8px; }
+.btn[disabled] { background: var(--surface-sunken); color: var(--ink-muted); border-color: var(--line); cursor: not-allowed; }
+
+/* Badges: always a word – colour supports, never carries, the meaning */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 24px;
+  padding: 0 9px;
+  border-radius: var(--radius-pill);
+  font: 600 12px/1 var(--font-sans);
+  white-space: nowrap;
+}
+.badge-success { background: var(--palm-soft); color: var(--palm-ink); }
+.badge-warning { background: var(--sun-soft); color: var(--sun-ink); }
+.badge-danger  { background: var(--danger-soft); color: var(--danger-ink); }
+.badge-info    { background: var(--lagoon-soft); color: var(--lagoon-ink); }
+.badge-orchid  { background: var(--orchid-soft); color: var(--orchid-ink); }
+.badge-muted   { background: var(--surface-sunken); color: var(--ink-muted); }
+
+/* The red * of a field that must be filled (all forms use this one class) */
+.required { color: var(--danger); font-weight: 700; }
+
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}

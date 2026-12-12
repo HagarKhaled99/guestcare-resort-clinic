@@ -1,0 +1,23 @@
+# Render "Blueprint" for the backend (owner: Ahmed).
+# Render dashboard -> New -> Blueprint -> pick this repository.
+# The secret values are typed in the Render dashboard (sync: false = never stored in git).
+services:
+  - type: web
+    name: resort-clinic-backend
+    runtime: docker
+    rootDir: backend
+    dockerfilePath: ./Dockerfile
+    plan: free
+    healthCheckPath: /api/health
+    autoDeploy: false        # deploys are started by .github/workflows/deploy.yml after CI passes
+    envVars:
+      - key: DB_URL
+        sync: false
+      - key: DB_USERNAME
+        sync: false
+      - key: DB_PASSWORD
+        sync: false
+      - key: JWT_SECRET
+        sync: false
+      - key: CORS_ORIGINS    # the Vercel address, e.g. https://resort-clinic.vercel.app
+        sync: false

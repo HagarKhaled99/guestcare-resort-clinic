@@ -1,0 +1,20 @@
+.gc-logo { display: inline-flex; align-items: center; gap: 12px; direction: ltr; }
+.gc-logo-mark { display: grid; place-items: center; flex-shrink: 0; width: 72px; height: 72px; }
+.gc-logo-mark img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.gc-logo-text { display: grid; gap: 2px; min-width: 0; }
+.gc-logo-name { font: 800 38px/1 var(--font-sans); letter-spacing: -0.02em; }
+.gc-logo-guest { color: #1d3f66; }
+.gc-logo-care { color: #e8774a; }
+.gc-logo-tagline { font: 600 13.5px/1.2 var(--font-sans); color: #44546b; white-space: nowrap; }
+.gc-logo-pulse { width: 100%; height: 10px; color: #e8774a; }
+
+/* dark backgrounds (night beach): white name, emblem on a white round tile so the navy G stays visible */
+.gc-logo-dark .gc-logo-mark { background: #fff; border-radius: 50%; padding: 6px; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25); }
+.gc-logo-dark .gc-logo-guest { color: #fff; }
+.gc-logo-dark .gc-logo-tagline { color: #c9d3e3; }
+
+@media (max-width: 520px) {
+  .gc-logo-mark { width: 52px; height: 52px; }
+  .gc-logo-name { font-size: 28px; }
+  .gc-logo-tagline { font-size: 12px; }
+}

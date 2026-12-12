@@ -1,0 +1,411 @@
+/* Login page (owner: Hagar) – design system "LoginScreen": sky and beach on the left, sign in on the right. */
+.login-page {
+  color-scheme: light;
+  color: var(--ink);
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: var(--surface);
+}
+
+/* ---------- Left: sky, sun, clouds and the beach scene (same colours in Day and Night) ---------- */
+.login-hero {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  min-height: 100vh;
+  padding: 36px 56px 0;
+  color: #1c2533;
+  background: linear-gradient(180deg, #a9d0f1 0%, #cfe3f4 38%, #e9eef0 62%, #e9eef0 100%);
+}
+
+.hero-sun {
+  position: absolute;
+  top: 118px;
+  inset-inline-end: 9%;
+  width: 84px;
+  height: 84px;
+  border-radius: 50%;
+  background: #f6c453;
+  box-shadow: 0 0 0 18px rgba(246, 196, 83, 0.22), 0 0 0 38px rgba(246, 196, 83, 0.12);
+}
+.hero-cloud {
+  position: absolute;
+  width: 72px;
+  height: 26px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.92);
+}
+.hero-cloud::before,
+.hero-cloud::after {
+  content: '';
+  position: absolute;
+  border-radius: 50%;
+  background: inherit;
+}
+.hero-cloud::before { width: 32px; height: 32px; top: -16px; left: 12px; }
+.hero-cloud::after { width: 26px; height: 26px; top: -11px; left: 36px; }
+.hero-cloud-1 { top: 214px; inset-inline-end: 17%; }
+.hero-cloud-2 { top: 252px; inset-inline-end: 9%; width: 66px; opacity: 0.85; }
+
+.hero-top {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  max-width: 520px;
+}
+/* GuestCare logo on a white card, readable on the day and the night beach */
+.hero-brand { display: flex; align-items: center; }
+/* the logo (components/GuestCareLogo) sits directly on the day / night beach */
+.hero-brand strong { display: block; font: 600 22px/1.1 var(--font-display); color: #1c2533; }
+.hero-brand small {
+  display: block;
+  margin-top: 4px;
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #566070;
+}
+.hero-oncall {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.85);
+  color: #1c2533;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  box-shadow: 0 1px 2px rgba(28, 37, 51, 0.08);
+}
+.hero-oncall i {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #3fb871;
+  box-shadow: 0 0 0 3px rgba(63, 184, 113, 0.25);
+}
+
+.hero-text { position: relative; z-index: 1; margin-top: 18px; max-width: 470px; }
+.hero-text h1 {
+  font: 600 clamp(32px, 3.6vw, 50px)/1.08 var(--font-display);
+  letter-spacing: -0.02em;
+  color: #1c2533;
+}
+.hero-text h1 em { font-style: italic; color: #2f5fa3; }
+.hero-text p { margin-top: 18px; font-size: 16px; line-height: 1.6; color: #3a4556; max-width: 450px; }
+
+.hero-features { position: relative; z-index: 1; list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.hero-features li { display: flex; align-items: center; gap: 14px; font-size: 15px; font-weight: 600; color: #1c2533; }
+.hero-features li span {
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  border-radius: 11px;
+  display: grid;
+  place-items: center;
+  background: rgba(255, 255, 255, 0.9);
+  color: #2f5fa3;
+  box-shadow: 0 1px 3px rgba(28, 37, 51, 0.08);
+}
+
+.hero-foot { position: relative; z-index: 1; display: flex; align-items: center; gap: 8px; font-size: 13px; color: #3a4556; }
+
+/* The scene fills the space under the text, edge to edge. The drawing is extra wide, so a short
+   panel trims only its sides (sea, sand, outer palms) – never the clinic or the palm tops. */
+.beach-scene {
+  display: block;
+  flex: 1 1 0;
+  min-height: 170px;
+  width: calc(100% + 112px);
+  margin: 0 -56px;
+}
+
+/* ---------- Night picture (19:00–06:00, Night shift, or the moon button). Only the left side changes. ---------- */
+.login-page.is-night .login-hero {
+  color: #eef2f8;
+  background:
+    radial-gradient(circle at 85% 12%, rgba(120, 150, 200, 0.28), transparent 45%),
+    linear-gradient(180deg, #18264a 0%, #213a6b 55%, #1d3563 100%);
+}
+.is-night .hero-sun,
+.is-night .hero-cloud { display: none; }
+.is-night .hero-brand strong,
+.is-night .hero-text h1 { color: #ffffff; }
+.is-night .hero-brand small { color: #a9b6cc; }
+.is-night .hero-text h1 em { color: #efc27a; }
+.is-night .hero-text p { color: #c9d3e6; }
+.is-night .hero-oncall {
+  background: rgba(255, 255, 255, 0.08);
+  color: #e6ecf5;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.18);
+}
+.is-night .hero-features li { color: #eef2f8; font-weight: 500; }
+.is-night .hero-features li span {
+  background: rgba(255, 255, 255, 0.07);
+  color: #dbe4f3;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.16);
+}
+.is-night .hero-foot { color: #a9b6cc; }
+
+/* ---------- Right: sign in ---------- */
+.login-panel {
+  position: relative;
+  display: grid;
+  place-items: center;
+  padding: 90px 24px 40px;
+}
+
+.login-topbar {
+  position: absolute;
+  top: 40px;
+  inset-inline-end: 28px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.login-languages {
+  display: flex;
+  gap: 2px;
+  padding: 4px;
+  border-radius: var(--radius-pill);
+  background: var(--surface-sunken);
+}
+.login-daynight {
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border: none;
+  border-radius: 50%;
+  background: var(--surface-sunken);
+  color: var(--ink-muted);
+  cursor: pointer;
+}
+.login-daynight:hover { color: var(--lagoon); }
+.is-night .login-daynight { color: #d9a441; }
+.login-languages button {
+  min-width: 38px;
+  height: 32px;
+  padding: 0 8px;
+  border: none;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--ink-muted);
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.login-languages button:hover { color: var(--lagoon); }
+.login-languages button.active { background: var(--lagoon); color: var(--on-lagoon); }
+
+.login-card { width: 100%; max-width: 480px; }
+.login-mobile-brand { display: none; margin-bottom: 20px; }
+
+.login-emergency {
+  width: 100%;
+  min-height: 56px;
+  margin-bottom: 34px;
+  gap: 10px;
+  font-size: 17px;
+  font-weight: 700;
+  border-radius: 12px;
+  box-shadow: 0 10px 24px rgba(184, 71, 63, 0.22);
+}
+
+.login-card h2 { font-size: 40px; letter-spacing: -0.02em; line-height: 1.1; }
+.login-sub { color: var(--ink-muted); margin: 8px 0 24px; font-size: 16px; }
+
+.role-switch {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  padding: 5px;
+  background: var(--surface-sunken);
+  border-radius: 14px;
+  margin-bottom: 22px;
+}
+.role-switch.role-switch-3 { grid-template-columns: 1fr 1fr 1fr; }
+.role-switch button {
+  border: none;
+  background: transparent;
+  min-height: 46px;
+  border-radius: 10px;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--ink-muted);
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s, box-shadow 0.15s;
+}
+.role-switch button.active { background: var(--surface); color: var(--lagoon); box-shadow: var(--shadow-card); }
+
+.field { display: block; margin-bottom: 16px; }
+.field > span { display: block; font-size: 14.5px; font-weight: 600; margin-bottom: 8px; }
+.input-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 16px;
+  border: 1.5px solid var(--line-strong);
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--ink-muted);
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+.input-wrap:focus-within { border-color: var(--lagoon); box-shadow: 0 0 0 4px var(--lagoon-soft); color: var(--lagoon); }
+.input-wrap input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  outline: none;
+  padding: 16px 0;
+  background: transparent;
+  color: var(--ink);
+  font-size: 16px;
+}
+.toggle-pass { display: grid; padding: 4px; border: none; background: none; color: var(--ink-muted); cursor: pointer; }
+.toggle-pass:hover { color: var(--lagoon); }
+
+.login-forgot {
+  display: block;
+  margin: -6px 0 16px auto;
+  padding: 2px 0;
+  border: none;
+  background: none;
+  color: var(--lagoon);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+[dir='rtl'] .login-forgot { margin: -6px auto 16px 0; }
+.login-forgot:hover { text-decoration: underline; }
+
+.login-error {
+  margin-bottom: 14px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: var(--danger-soft);
+  color: var(--danger-ink);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.login-submit { width: 100%; min-height: 56px; font-size: 17px; border-radius: 12px; }
+.login-submit:disabled { opacity: 0.8; cursor: wait; }
+
+.spinner {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 2.5px solid rgba(255, 255, 255, 0.4);
+  border-top-color: var(--on-lagoon);
+  animation: spin 0.7s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.demo-box {
+  margin-top: 26px;
+  padding: 16px 18px;
+  border: 1.5px dashed var(--line);
+  border-radius: 14px;
+  font-size: 14px;
+  color: var(--ink-muted);
+}
+.demo-box div { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.demo-box button {
+  padding: 7px 14px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface-sunken);
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.demo-box button:hover { border-color: var(--lagoon); color: var(--lagoon); }
+
+/* ---------- Dialogs: emergency report and forgot password ---------- */
+.login-modal-backdrop { position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; padding: 16px; background: rgba(15, 23, 42, 0.55); }
+.login-modal { width: 100%; max-width: 560px; max-height: 92vh; overflow: auto; padding: 22px; border-radius: 16px; background: var(--shell); }
+.login-modal.login-modal-sm { max-width: 440px; background: var(--surface); }
+.login-modal-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.login-modal-head h2 { display: flex; align-items: center; gap: 8px; font-size: 20px; color: var(--danger); }
+.login-modal-head h2.is-plain { color: var(--ink); }
+.login-modal-note { margin: 6px 0 14px; color: var(--ink-muted); font-size: 13.5px; }
+.login-reset-sent { margin-top: 12px; padding: 12px 14px; border-radius: 10px; background: var(--palm-soft); color: var(--palm-ink); font-size: 14px; }
+
+/* ---------- Short screens (laptops): tighter spacing so everything fits without scrolling ---------- */
+@media (max-height: 820px) and (min-width: 961px) {
+  .login-hero { gap: 12px; padding-top: 26px; }
+  .hero-text { margin-top: 6px; }
+  .hero-text h1 { font-size: clamp(30px, 3vw, 42px); }
+  .hero-text p { margin-top: 10px; font-size: 15px; }
+  .hero-features { gap: 8px; }
+  .hero-features li { font-size: 14px; }
+  .hero-features li span { width: 34px; height: 34px; }
+  .hero-sun { top: 96px; width: 70px; height: 70px; }
+  .hero-cloud-1 { top: 180px; }
+  .hero-cloud-2 { top: 212px; }
+  .beach-scene { min-height: 150px; }
+  .login-panel { padding: 76px 24px 24px; }
+  .login-topbar { top: 24px; }
+  .login-emergency { min-height: 50px; margin-bottom: 22px; }
+  .login-card h2 { font-size: 34px; }
+  .login-sub { margin: 6px 0 16px; }
+  .role-switch { margin-bottom: 16px; }
+  .role-switch button { min-height: 42px; }
+  .field { margin-bottom: 12px; }
+  .input-wrap input { padding: 13px 0; }
+  .login-submit { min-height: 50px; }
+  .demo-box { margin-top: 16px; padding: 12px 16px; }
+}
+
+/* ---------- Small screens: only the sign-in side ---------- */
+@media (max-width: 960px) {
+  .login-page { grid-template-columns: 1fr; }
+  .login-hero { display: none; }
+  .login-mobile-brand { display: flex; }
+  .login-topbar { top: 16px; inset-inline-end: 16px; }
+  .login-panel { padding-top: 76px; }
+  .login-card h2 { font-size: 32px; }
+}
+
+/* "Forgot password?": what happens after sending */
+.login-reset-steps { margin: 4px 0 16px; padding: 12px 14px; border-radius: 10px; background: var(--surface-sunken); font-size: 13.5px; }
+.login-reset-steps strong { display: block; margin-bottom: 6px; color: var(--ink); }
+.login-reset-steps ol { margin: 0; padding-inline-start: 20px; display: grid; gap: 4px; color: var(--ink-muted); line-height: 1.45; }
+
+/* Link to the hotel's front desk (the hotel checks guests in – not the clinic) */
+.login-hotel-link {
+  display: block;
+  margin-top: 12px;
+  text-align: center;
+  font-size: 0.85rem;
+  color: var(--ink-muted);
+}
+
+.login-hotel-link:hover {
+  color: var(--primary);
+}
+
+/* "Forgot password?": guests prove who they are (date of birth + check-in date) */
+.login-identity-note { margin: 4px 0 10px; }
+.login-identity { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.login-identity input {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1.5px solid var(--line-strong);
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-size: 15px;
+}
+.login-identity input:focus { outline: none; border-color: var(--lagoon); box-shadow: 0 0 0 4px var(--lagoon-soft); }
+@media (max-width: 480px) { .login-identity { grid-template-columns: 1fr; } }

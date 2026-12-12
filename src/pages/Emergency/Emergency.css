@@ -1,0 +1,444 @@
+
+.emergency-page {
+  width: 100%;
+  max-width: 1000px;
+  margin: 0 auto;
+  color: var(--text);
+}
+
+.emergency-page-heading {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 22px;
+}
+
+.emergency-page-heading h2 {
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.emergency-heading-arrow {
+  font-size: 25px;
+  color: var(--text-muted);
+}
+
+.emergency-form {
+  padding: 24px;
+}
+
+.emergency-field {
+  display: block;
+  margin-bottom: 22px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.emergency-select-wrap,
+.emergency-input-wrap {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  margin-top: 10px;
+  padding: 0 14px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+}
+
+.emergency-select-wrap:focus-within,
+.emergency-input-wrap:focus-within {
+  border-color: var(--primary);
+  outline: 2px solid var(--primary-soft);
+}
+
+.emergency-field-icon {
+  color: var(--text-muted);
+  font-size: 22px;
+  flex-shrink: 0;
+}
+
+.emergency-select-wrap select,
+.emergency-input-wrap input {
+  width: 100%;
+  min-width: 0;
+  padding: 14px 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--text);
+  font-size: 14px;
+}
+
+.emergency-field textarea {
+  display: block;
+  width: 100%;
+  margin-top: 10px;
+  padding: 14px;
+  min-height: 125px;
+  resize: vertical;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  outline: none;
+  background: var(--surface);
+  color: var(--text);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.emergency-field textarea:focus {
+  border-color: var(--primary);
+  outline: 2px solid var(--primary-soft);
+}
+
+.emergency-field input::placeholder,
+.emergency-field textarea::placeholder {
+  color: var(--ink-muted);
+}
+
+.emergency-send-button {
+  width: 100%;
+  gap: 10px;
+  padding: 14px;
+  font-size: 15px;
+}
+
+.emergency-send-button:hover {
+  background: var(--primary-dark);
+}
+
+.emergency-message {
+  padding: 12px;
+  margin-bottom: 16px;
+  border-radius: 8px;
+  background: var(--success-soft);
+  color: var(--success);
+  font-size: 14px;
+}
+
+.emergency-info-banner {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 22px;
+  padding: 18px;
+  border-radius: 10px;
+  background: var(--danger-soft);
+  color: var(--danger-ink);
+}
+
+.emergency-info-icon {
+  flex-shrink: 0;
+  font-size: 24px;
+}
+
+.emergency-info-banner p {
+  flex: 1;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.emergency-siren {
+  font-size: 26px;
+  color: var(--danger);
+}
+
+.emergency-recent-alerts {
+  margin-top: 28px;
+}
+
+.emergency-recent-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.emergency-recent-heading h3 {
+  font-size: 18px;
+}
+
+.emergency-recent-heading > span {
+  color: var(--text-muted);
+  font-size: 13px;
+}
+
+.emergency-alert-item {
+  padding: 18px;
+  margin-bottom: 12px;
+}
+
+.emergency-alert-item-heading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.emergency-alert-item-heading strong {
+  flex: 1;
+}
+
+.emergency-alert-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
+.emergency-alert-dot.active {
+  background: var(--danger);
+}
+
+.emergency-alert-dot.resolved {
+  background: var(--success);
+}
+
+.emergency-status {
+  padding: 5px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.emergency-status.active {
+  background: var(--danger-soft);
+  color: var(--danger);
+}
+
+.emergency-status.resolved {
+  background: var(--success-soft);
+  color: var(--success);
+}
+
+.emergency-alert-detail,
+.emergency-alert-time {
+  margin-top: 10px;
+  color: var(--text-muted);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.emergency-resolve-button {
+  margin-top: 14px;
+}
+
+@media (max-width: 600px) {
+  .emergency-form {
+    padding: 16px;
+  }
+
+  .emergency-info-banner {
+    padding: 14px;
+    gap: 10px;
+  }
+
+  .emergency-siren {
+    display: none;
+  }
+}
+
+
+/* Emergency workflow statuses */
+.emergency-status.active {
+  background: var(--danger-soft);
+  color: var(--danger);
+}
+
+.emergency-status.resolved {
+  background: var(--success-soft);
+  color: var(--success);
+}
+
+.emergency-alert-item {
+  border-left: 4px solid var(--danger);
+}
+
+.emergency-alert-item:has(.emergency-status.resolved) {
+  border-left-color: var(--success);
+}
+
+.emergency-resolve-button {
+  margin-top: 14px;
+}
+
+.emergency-alert-item .emergency-status {
+  white-space: nowrap;
+}
+
+@media (max-width: 600px) {
+  .emergency-alert-item {
+    padding: 14px;
+  }
+
+  .emergency-alert-item-heading {
+    align-items: flex-start;
+  }
+}
+
+/* ---- Phase 2: shared report form, patient reports, status history ---- */
+.emergency-message.is-error {
+  background: var(--danger-soft);
+  color: var(--danger-ink);
+}
+
+.emergency-history {
+  margin: 8px 0 4px 18px;
+  font-size: 12px;
+  color: var(--text-muted);
+  line-height: 1.7;
+}
+
+.emergency-alert-item-heading .badge {
+  margin-left: 6px;
+}
+
+/* ---- Consistent look: full width like the other pages ---- */
+.emergency-page { max-width: none; margin: 0; }
+.emergency-page-heading h2 { font-size: 24px; font-weight: 800; letter-spacing: -0.02em; }
+
+/* ---- Doctor: "not an emergency" answer, advice for the patient ---- */
+.emergency-review-actions { display: flex; gap: 10px; justify-content: flex-end; flex-wrap: wrap; margin-top: 12px; }
+.emergency-review-actions .emergency-resolve-button { margin-top: 0; }
+.emergency-decline { margin-top: 12px; flex-basis: 100%; }
+.emergency-decline textarea { width: 100%; }
+.emergency-decline .emergency-field { margin-bottom: 8px; }
+.emergency-advice { margin: 10px 0; padding: 12px 14px; border-radius: 10px; background: var(--sun-soft); color: var(--sun-ink); }
+.emergency-advice p { margin-top: 4px; color: var(--ink); }
+.emergency-mine { margin-top: 28px; }
+.emergency-mine h3 { margin-bottom: 12px; }
+.emergency-mine-item { padding: 16px 20px; margin-bottom: 12px; }
+
+/* ---------- Photo of the incident (required from patients and guests) ---------- */
+.emergency-photo-pick {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 6px;
+  padding: 18px;
+  border: 2px dashed var(--danger);
+  border-radius: 12px;
+  background: var(--danger-soft);
+  color: var(--danger-ink);
+  cursor: pointer;
+}
+.emergency-photo-pick span { display: flex; flex-direction: column; gap: 2px; }
+.emergency-photo-pick small { font-weight: 400; color: var(--ink-muted); }
+.emergency-photo-pick input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+.emergency-photo-pick:focus-within { box-shadow: 0 0 0 4px var(--danger-soft); outline: 2px solid var(--danger); }
+.emergency-photo-preview { display: flex; align-items: flex-end; gap: 12px; margin-top: 6px; }
+.emergency-photo-preview img { max-width: 220px; max-height: 160px; border-radius: 10px; object-fit: cover; border: 1px solid var(--line); }
+
+.emergency-photo { display: block; margin: 8px 0; padding: 0; border: none; background: none; cursor: zoom-in; }
+.emergency-photo img { display: block; max-width: 180px; max-height: 130px; border-radius: 10px; object-fit: cover; border: 1px solid var(--line); }
+.emergency-photo.is-large { cursor: zoom-out; }
+.emergency-photo.is-large img { max-width: 100%; max-height: 70vh; }
+
+/* ---- Emergency tracker: Sent → Acknowledge → On the way → Completed ---- */
+.em-tracker-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; }
+.em-tracker-head strong { font-size: 17px; }
+.em-tracker-place { color: var(--ink-muted); }
+.em-tracker-badge {
+  display: inline-flex; align-items: center; gap: 6px; padding: 4px 12px; border-radius: 999px;
+  background: var(--danger); color: var(--on-danger); font-size: 13px; font-weight: 700;
+}
+.em-tracker-badge.is-done { background: var(--palm); }
+.em-tracker-dot { width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+
+.em-steps { display: flex; margin: 18px 0 4px; padding: 0; list-style: none; }
+.em-step { position: relative; flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px; text-align: center; }
+/* the line to the next step */
+.em-step:not(:last-child)::after {
+  content: ""; position: absolute; top: 15px; inset-inline-start: calc(50% + 28px); width: calc(100% - 56px);
+  height: 2px; background: var(--line);
+}
+.em-step.line-done::after { background: var(--lagoon); }
+.em-step-dot {
+  position: relative; z-index: 1; display: grid; place-items: center; width: 31px; height: 31px; border-radius: 50%;
+  border: 1.5px solid var(--line-strong); background: var(--surface); color: var(--ink);
+}
+.em-step.is-done .em-step-dot { border-color: var(--lagoon); background: var(--lagoon); color: var(--on-lagoon); }
+.em-step.is-current .em-step-dot {
+  border-color: var(--danger); background: var(--danger); color: var(--on-danger);
+  box-shadow: 0 0 0 5px var(--danger-soft); animation: em-pulse 1.6s ease-in-out infinite;
+}
+.em-step-label { margin-top: 4px; font-size: 13px; font-weight: 600; color: var(--ink-muted); }
+.em-step.is-done .em-step-label { color: var(--ink); }
+.em-step.is-current .em-step-label { color: var(--danger-ink); }
+.em-step-time { font-size: 13px; color: var(--ink-muted); }
+.em-tracker-note { margin: 10px 0 0; color: var(--ink-muted); font-size: 14px; }
+
+@keyframes em-pulse {
+  0%, 100% { box-shadow: 0 0 0 4px var(--danger-soft); }
+  50% { box-shadow: 0 0 0 8px var(--danger-soft); }
+}
+@media (prefers-reduced-motion: reduce) { .em-step.is-current .em-step-dot { animation: none; } }
+@media (max-width: 520px) {
+  .em-step-label { font-size: 11px; }
+  .em-step:not(:last-child)::after { inset-inline-start: calc(50% + 20px); width: calc(100% - 40px); }
+}
+
+/* Optional photo: a small link for emergencies with nothing to photograph, "No photo" for the nurse */
+.emergency-optional { font-weight: 400; color: var(--ink-muted); }
+.emergency-photo-helps { color: var(--lagoon-ink); font-weight: 600; }
+.emergency-photo-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  align-self: flex-start;
+  padding: 4px 0;
+  border: 0;
+  background: none;
+  color: var(--primary);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: underline dotted;
+  cursor: pointer;
+}
+.emergency-no-photo {
+  display: inline-block;
+  align-self: flex-start;
+  margin: 4px 0;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: var(--surface-sunken);
+  color: var(--ink-muted);
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+/* Nurse answer: fixed organisational replies, no free-text medical advice (clinical feedback, Dec 2026) */
+fieldset.emergency-field { border: 0; padding: 0; margin: 0; display: grid; gap: 6px; }
+.emergency-hint { font-size: 12.5px; color: var(--ink-muted); margin: 0; }
+
+/* "Call the doctor first" – patients and guests (clinical feedback, Dec 2026) */
+.emergency-call {
+  display: grid;
+  gap: 10px;
+  padding: 14px;
+  border-radius: 12px;
+  border: 1px solid var(--danger);
+  background: var(--danger-soft);
+  color: var(--danger-ink);
+  margin-bottom: 8px;
+}
+.emergency-call p { margin: 4px 0 0; font-size: 13.5px; }
+.emergency-call-btn { justify-content: center; font-size: 16px; padding: 12px 16px; text-decoration: none; }
+.emergency-called { display: flex; gap: 8px; align-items: center; font-size: 13.5px; font-weight: 500; }
+.emergency-called input { width: auto; }
+
+/* Patients / guests: 1 = call the doctor (first), 2 = written report (optional, recommended) */
+.emergency-step {
+  display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%;
+  margin-inline-end: 8px; font-size: 12.5px; font-weight: 800; background: var(--danger); color: #fff;
+}
+.emergency-call strong { display: flex; align-items: center; font-size: 16px; }
+.emergency-report-step { padding: 12px 2px 4px; margin-bottom: 10px; border-top: 1px dashed var(--line); margin-top: 6px; }
+.emergency-report-step strong { display: flex; align-items: center; }
+.emergency-report-step .emergency-step { background: var(--text-muted); }
+.emergency-report-step p { margin: 4px 0 0 30px; font-size: 13.5px; color: var(--text-muted); }
+[dir='rtl'] .emergency-report-step p { margin: 4px 30px 0 0; }

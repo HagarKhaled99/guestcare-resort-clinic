@@ -1,0 +1,269 @@
+.layout {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* ---------------- Sidebar ---------------- */
+.sidebar {
+  position: fixed;
+  inset: 0 auto 0 0;
+  width: var(--sidebar-width);
+  background: var(--lagoon-deep);
+  color: var(--on-deep-muted);
+  display: flex;
+  flex-direction: column;
+  padding: 20px 14px;
+  z-index: 30;
+  transition: transform 0.25s ease;
+}
+
+.sidebar-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 4px 8px 22px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+/* GuestCare mark on a white tile (its dark-blue G would disappear on the dark sidebar) */
+.brand-logo { display: flex; flex-shrink: 0; width: 46px; height: 46px; padding: 3px; border-radius: 12px; background: #fff; }
+.brand-logo img { width: 100%; height: 100%; object-fit: contain; }
+.sidebar-brand strong { display: block; color: var(--on-deep); font: 600 18px/1.2 var(--font-display); }
+.sidebar-brand small { color: var(--on-deep-muted); font-size: 11.5px; }
+.sidebar-close {
+  display: none;
+  margin-left: auto;
+  background: none;
+  border: none;
+  color: var(--on-deep-muted);
+  cursor: pointer;
+}
+
+.sidebar-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding-top: 18px;
+  flex: 1;
+  overflow-y: auto;
+}
+.nav-heading {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--on-deep-muted);
+  padding: 0 12px 8px;
+}
+.nav-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 12px;
+  border-radius: 10px;
+  font-size: 14.5px;
+  font-weight: 500;
+  color: var(--on-deep-muted);
+  transition: background 0.15s, color 0.15s;
+}
+.nav-link:hover { background: rgba(255, 255, 255, 0.07); color: var(--on-deep); }
+/* Active item: light pill with navy text (design: Navigation) */
+.nav-link.active {
+  background: var(--on-deep);
+  color: var(--lagoon-deep);
+  font-weight: 700;
+}
+.nav-emergency:not(.active) svg { color: #ea8a80; } /* night-shift danger tone: readable on navy in both themes */
+
+.sidebar-user {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 10px;
+  margin-top: 12px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.05);
+}
+.sidebar-user .user-info { flex: 1; min-width: 0; }
+.sidebar-user strong {
+  display: block;
+  color: var(--on-deep);
+  font-size: 13.5px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.sidebar-user small { color: var(--on-deep-muted); font-size: 12px; }
+.sidebar-user .icon-btn { color: var(--on-deep-muted); }
+.sidebar-user .icon-btn:hover { background: rgba(255, 255, 255, 0.1); color: var(--on-deep); }
+
+.avatar {
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--sun);
+  color: var(--on-sun);
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+  font-size: 13px;
+}
+
+.icon-btn {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  color: var(--text-muted);
+}
+.icon-btn:hover { background: var(--primary-soft); color: var(--primary); }
+
+/* ---------------- Main ---------------- */
+.main {
+  flex: 1;
+  margin-left: var(--sidebar-width);
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 32px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+}
+.topbar-title { font-size: 21px; }
+.topbar-actions {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.topbar-date { color: var(--text-muted); font-size: 14px; }
+.btn-sm { padding: 8px 14px; }
+.menu-btn { display: none; }
+
+.content {
+  padding: 28px 32px 40px;
+  flex: 1;
+}
+
+.sidebar-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(10, 18, 32, 0.45);
+  z-index: 25;
+}
+
+/* ---------------- Mobile / small screens ---------------- */
+@media (max-width: 900px) {
+  .sidebar { transform: translateX(-100%); }
+  .sidebar.open { transform: translateX(0); }
+  .sidebar-close { display: block; }
+  .main { margin-left: 0; }
+  .menu-btn { display: grid; }
+  .topbar { padding: 12px 16px; }
+  .topbar-date { display: none; }
+  .content { padding: 20px 16px 32px; }
+}
+@media (max-width: 480px) {
+  .hide-sm { display: none; }
+}
+
+/* Print: no menus, sidebar or buttons on printed pages (intake form, monthly report) */
+@media print {
+  .sidebar, .sidebar-backdrop, .topbar, .emergency-banner-global { display: none !important; }
+  .layout, .main { display: block !important; margin: 0 !important; padding: 0 !important; }
+  .content { padding: 0 !important; }
+}
+
+/* Doctor: active emergency banner on every page */
+.emergency-banner-global {
+  display: grid; gap: 8px;
+  margin: 0 24px; padding: 12px 16px; border-radius: 12px;
+  background: var(--danger); color: var(--surface); font-size: 14px;
+  animation: emergency-pulse 1.6s ease-in-out infinite;
+}
+.emergency-banner-head { display: flex; align-items: center; gap: 10px; }
+.emergency-banner-head strong { flex: 1; font-size: 15px; }
+.emergency-banner-open { display: inline-flex; align-items: center; gap: 4px; color: inherit; font-weight: 700; text-decoration: none; }
+/* one emergency per line, one under the other: what happened, where, when */
+.emergency-banner-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.emergency-banner-item {
+  display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1.3fr) auto; gap: 4px 14px; align-items: center;
+  padding: 8px 12px; border-radius: 9px; background: rgba(255, 255, 255, 0.14); color: inherit; text-decoration: none;
+}
+.emergency-banner-item:hover { background: rgba(255, 255, 255, 0.22); }
+.emergency-banner-what { min-width: 0; }
+.emergency-banner-where { min-width: 0; opacity: 0.95; }
+.emergency-banner-meta { display: flex; gap: 8px; align-items: center; font-size: 12.5px; white-space: nowrap; opacity: 0.95; }
+.emergency-banner-status { padding: 1px 8px; border-radius: 999px; background: var(--surface); color: var(--danger); font-weight: 700; }
+@media (max-width: 760px) {
+  .emergency-banner-item { grid-template-columns: 1fr; }
+  .emergency-banner-meta { white-space: normal; flex-wrap: wrap; }
+}
+.alarm-btn { display: inline-flex; align-items: center; gap: 6px; }
+@keyframes emergency-pulse { 50% { box-shadow: 0 0 0 6px rgba(220, 38, 38, 0.18); } }
+
+/* ---- Consistent look: banner lines up with the page content ---- */
+.emergency-banner-global { margin: 16px 32px 0; }
+@media (max-width: 900px) { .emergency-banner-global { margin: 12px 16px 0; } }
+
+/* Nurse: patient reports waiting for review (warm, not red – it is not a doctor's emergency yet) */
+
+/* Change password + log out side by side: smaller buttons so the name keeps its room */
+.sidebar-user { gap: 8px; }
+.sidebar-user .icon-btn { width: 30px; height: 30px; flex-shrink: 0; }
+
+/* Sidebar counts (design system "nav .count") */
+.nav-count {
+  margin-left: auto;
+  min-width: 22px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: 10px;
+  background: var(--sun);
+  color: var(--on-sun);
+  font: 700 11.5px/20px var(--font-sans);
+  text-align: center;
+}
+.nav-count.is-alarm { background: var(--danger); color: var(--on-danger); }
+.nav-link.active .nav-count { box-shadow: 0 0 0 2px var(--on-deep); }
+/* Paper is white: no grey app background on printed pages */
+@media print {
+  html, body, #root, .layout, .main, .content { background: #fff !important; }
+}
+
+/* Backend on, but the database cannot be reached: one calm line above the page */
+.sync-error-banner {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 12px 32px 0;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: var(--sun-soft);
+  color: var(--sun-ink);
+  font-size: 13.5px;
+  font-weight: 500;
+}
+@media (max-width: 760px) { .sync-error-banner { margin: 10px 14px 0; } }
+@media print { .sync-error-banner { display: none; } }
+
+/* Phones: the top bar keeps every button on screen (labels become icons) */
+.theme-toggle { display: inline-flex; align-items: center; gap: 6px; }
+@media (max-width: 480px) {
+  .topbar-actions { gap: 6px; }
+  .topbar-title { font-size: 20px; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .topbar-actions .btn-sm { padding: 7px 9px; }
+}

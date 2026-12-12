@@ -1,0 +1,57 @@
+name: Deploy
+
+# Deploys only after CI has passed on main (i.e. after a pull request was merged).
+on:
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch: {}   # "Run workflow" button for a manual deploy
+
+permissions:
+  contents: read
+
+jobs:
+  backend:
+    name: Backend → Render
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    steps:
+      # Render: service -> Settings -> Deploy Hook. Saved as repository secret RENDER_DEPLOY_HOOK_URL.
+      - name: Trigger Render deploy
+        env:
+          HOOK: ${{ secrets.RENDER_DEPLOY_HOOK_URL }}
+        run: |
+          if [ -z "$HOOK" ]; then
+            echo "::warning::RENDER_DEPLOY_HOOK_URL is not set – skipping the backend deploy."
+            exit 0
+          fi
+          curl --fail --silent --show-error -X POST "$HOOK"
+
+  frontend:
+    name: Frontend → Vercel
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    env:
+      VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+      VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+      VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v6
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+
+      # REACT_APP_API_URL (the Render URL) is set in the Vercel project -> Settings -> Environment Variables
+      - name: Build and deploy with the Vercel CLI
+        run: |
+          if [ -z "$VERCEL_TOKEN" ]; then
+            echo "::warning::VERCEL_TOKEN is not set – skipping (or let Vercel's Git integration deploy main)."
+            exit 0
+          fi
+          npx --yes vercel@latest pull --yes --environment=production --token="$VERCEL_TOKEN"
+          npx --yes vercel@latest build --prod --token="$VERCEL_TOKEN"
+          npx --yes vercel@latest deploy --prebuilt --prod --token="$VERCEL_TOKEN"

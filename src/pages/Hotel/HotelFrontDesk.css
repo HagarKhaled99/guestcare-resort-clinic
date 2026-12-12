@@ -1,0 +1,283 @@
+/* Hotel front desk (owner: Hagar) – the hotel's system, shown without the clinic's sidebar */
+.hd-page {
+  min-height: 100vh;
+  padding: 24px clamp(16px, 4vw, 40px) 40px;
+  background: var(--bg);
+  color: var(--ink);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.hd-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 18px 22px;
+  border-radius: var(--radius-lg);
+  background: var(--lagoon-deep);
+  color: var(--on-deep);
+}
+
+.hd-bar h1 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 4px;
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+}
+
+.hd-bar p {
+  margin: 0;
+  color: var(--on-deep-muted);
+  max-width: 70ch;
+}
+
+.hd-bar .btn {
+  flex-shrink: 0;
+  background: transparent;
+  color: var(--on-deep);
+  border-color: var(--on-deep-muted);
+}
+
+.hd-bar .btn:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.hd-columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+
+.hd-card {
+  padding: 20px 22px;
+}
+
+.hd-card h2 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 14px;
+  font-size: 1.1rem;
+}
+
+.hd-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px 14px;
+}
+
+.hd-form-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: end;
+}
+
+.hd-form label,
+.hd-login label {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+}
+
+.hd-form input,
+.hd-form select,
+.hd-login input,
+.hd-edit input {
+  padding: 9px 11px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  background: var(--shell);
+  color: var(--ink);
+  font: inherit;
+  font-weight: 400;
+}
+
+.hd-wide {
+  grid-column: 1 / -1;
+}
+
+.hd-msg {
+  margin: 14px 0 0;
+  padding: 10px 14px;
+  border-radius: 10px;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.hd-msg.success {
+  background: var(--palm-soft);
+  color: var(--palm-ink);
+}
+
+.hd-msg.error {
+  background: var(--danger-soft);
+  color: var(--danger-ink);
+}
+
+.hd-table-wrap {
+  overflow-x: auto;
+}
+
+.hd-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.hd-table th,
+.hd-table td {
+  padding: 9px 8px;
+  border-bottom: 1px solid var(--line);
+  text-align: start;
+  vertical-align: middle;
+}
+
+.hd-table th {
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--ink-muted);
+}
+
+.hd-table small {
+  display: block;
+  color: var(--ink-muted);
+}
+
+.hd-link {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--primary);
+  font: inherit;
+  text-decoration: underline dotted;
+  cursor: pointer;
+}
+
+.hd-edit {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+
+.hd-empty,
+.hd-free,
+.hd-hint {
+  margin: 10px 0 0;
+  color: var(--ink-muted);
+  font-size: 0.88rem;
+}
+
+.hd-hint {
+  margin: -6px 0 14px;
+}
+
+.hd-login-page {
+  align-items: center;
+  justify-content: center;
+}
+
+.hd-login {
+  width: min(420px, 100%);
+  padding: 26px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.hd-login h2 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+}
+
+.hd-login p {
+  margin: 0;
+  color: var(--ink-muted);
+}
+
+.hd-login .hd-hint {
+  margin: 0;
+}
+
+@media (max-width: 900px) {
+  .hd-columns,
+  .hd-form-3 {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 520px) {
+  .hd-form {
+    grid-template-columns: 1fr;
+  }
+
+  .hd-bar {
+    flex-direction: column;
+  }
+}
+
+/* Language choice and room filter (clinical feedback, Dec 2026) */
+.hd-lang { display: flex; align-items: center; gap: 8px; font-size: 13px; margin-inline-start: auto; }
+.hd-lang select { width: auto; padding: 4px 8px; background: var(--surface); color: var(--ink); border-radius: 8px; }
+.hd-filter { margin-bottom: 10px; }
+.hd-actions { display: flex; gap: 6px; justify-content: flex-end; flex-wrap: wrap; }
+
+/* ---- Tabs: Dashboard (the clinic's figures) | Front desk ---- */
+.hd-tabs {
+  display: flex;
+  gap: 6px;
+  padding: 5px;
+  width: fit-content;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+}
+.hd-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 18px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink-muted);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.hd-tab:hover { color: var(--lagoon); background: var(--surface-sunken); }
+.hd-tab.is-on { background: var(--lagoon); color: var(--on-deep, #fff); }
+
+/* ---- The dashboard uses the clinic's statistics look ---- */
+.hd-dashboard { width: 100%; max-width: none; margin: 0; }
+.hd-dashboard .statistics-header { margin-bottom: 20px; }
+.hd-dash-title { margin: 0; font-size: 24px; font-weight: 800; letter-spacing: -0.02em; }
+.hd-page[dir='rtl'] .donut-legend li strong { margin-left: 0; margin-right: auto; }
+.hd-page[dir='rtl'] .chart-svg { direction: ltr; }
+
+@media print {
+  .hd-bar, .hd-tabs { display: none !important; }
+  .hd-page { padding: 0; background: #fff; }
+}
+.hd-tab-count {
+  display: inline-grid;
+  place-items: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: var(--sun);
+  color: var(--ink);
+  font-size: 0.75rem;
+  font-weight: 800;
+}

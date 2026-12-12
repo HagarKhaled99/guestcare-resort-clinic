@@ -1,0 +1,359 @@
+.enc-page {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  max-width: 1280px;
+  margin: 0 auto;
+}
+.enc-head h2 { font-size: 24px; font-weight: 800; letter-spacing: -0.02em; }
+.enc-head p { color: var(--text-muted); margin-top: 4px; }
+
+.enc-layout {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 16px;
+  align-items: start;
+}
+
+.enc-panel { padding: 18px 20px; min-width: 0; }
+.enc-panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+.enc-panel-head h3 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 15.5px;
+  font-weight: 700;
+}
+.enc-panel-head h3 svg { color: var(--primary); }
+
+/* ---------- Form ---------- */
+.enc-form { display: flex; flex-direction: column; gap: 14px; }
+.enc-form label,
+.enc-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 13.5px;
+  font-weight: 700;
+}
+.enc-label { font-size: 13.5px; font-weight: 700; }
+.enc-form input,
+.enc-form select,
+.enc-form textarea {
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  font-size: 14.5px;
+  font-family: inherit;
+  font-weight: 400;
+}
+.enc-form input:focus,
+.enc-form select:focus,
+.enc-form textarea:focus {
+  outline: 2px solid var(--primary-soft);
+  border-color: var(--primary);
+}
+.enc-form textarea { min-height: 72px; resize: vertical; }
+
+/* ---------- Sections ---------- */
+.enc-section {
+  margin: 0;
+  min-width: 0;
+  padding: 14px 16px 16px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+.enc-section legend { padding: 0 4px; }
+.enc-section-body { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.enc-section-body[hidden] { display: none; } /* "flex" above must not show a closed section */
+.enc-section.is-closed { padding-bottom: 6px; background: var(--surface-sunken); }
+
+/* The title with the open/close arrow */
+.enc-section-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 8px;
+  border: none;
+  border-radius: 8px;
+  background: none;
+  color: var(--primary);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.enc-section-toggle:hover { background: var(--lagoon-soft); }
+.enc-section-toggle:focus-visible { outline: 2px solid var(--lagoon); outline-offset: 2px; }
+.enc-section-toggle svg { transition: transform 0.15s; }
+.enc-section.is-closed .enc-section-toggle svg { transform: rotate(-90deg); }
+[dir='rtl'] .enc-section.is-closed .enc-section-toggle svg { transform: rotate(90deg); }
+
+.enc-sections-bar { display: flex; justify-content: flex-end; gap: 14px; margin-bottom: -4px; }
+
+.enc-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  min-width: 0;
+}
+.enc-grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+/* fields may shrink so a row never runs out of its card */
+.enc-grid > * { min-width: 0; }
+.enc-grid input,
+.enc-grid select { width: 100%; min-width: 0; }
+.enc-span-all { grid-column: 1 / -1; }
+.enc-exam-item { display: flex; flex-direction: column; gap: 8px; }
+.enc-warn { color: var(--danger); font-size: 12.5px; font-weight: 600; }
+.enc-hint { color: var(--text-muted); font-size: 13px; }
+
+/* ---------- Chips ---------- */
+.enc-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.enc-chip {
+  padding: 6px 12px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  font-family: inherit;
+  font-size: 13px;
+  cursor: pointer;
+  color: inherit;
+}
+.enc-chip:hover { background: var(--primary-soft); }
+.enc-chip:focus-visible { outline: 2px solid var(--primary); }
+.enc-chip.active {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: var(--surface);
+  font-weight: 600;
+}
+
+/* ---------- Radios, range, link button ---------- */
+.enc-radios { display: flex; gap: 20px; }
+.enc-form label.enc-radio {
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+  font-weight: 400;
+}
+.enc-form input[type="radio"],
+.enc-form input[type="range"] {
+  padding: 0;
+  border: none;
+  width: auto;
+}
+.enc-form input[type="range"] { width: 100%; }
+.enc-link {
+  align-self: flex-start;
+  padding: 0;
+  background: none;
+  border: none;
+  color: var(--primary);
+  font-family: inherit;
+  font-size: 13px;
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+/* ---------- Patient bar ---------- */
+.enc-patient-bar {
+  position: sticky;
+  top: 0;
+  z-index: 15;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 8px 0;
+  background: var(--surface);
+}
+
+/* ---------- Patient picker ---------- */
+.enc-picker { position: relative; }
+.enc-picker input { width: 100%; box-sizing: border-box; }
+
+.enc-dropdown {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  right: 0;
+  z-index: 20;
+  max-height: 260px;
+  overflow-y: auto;
+  list-style: none;
+  margin: 0;
+  padding: 6px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(20, 32, 52, 0.12);
+}
+.enc-dropdown-empty {
+  padding: 14px;
+  text-align: center;
+  font-weight: 400;
+  color: var(--text-muted);
+}
+.enc-option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 8px 10px;
+  background: transparent;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  text-align: left;
+  font-family: inherit;
+  color: inherit;
+}
+.enc-option:hover { background: var(--primary-soft); }
+.enc-option-main { flex: 1; min-width: 0; }
+.enc-option-main strong { display: block; font-size: 14px; font-weight: 700; }
+.enc-option-main span { display: block; font-size: 12.5px; font-weight: 400; color: var(--text-muted); }
+.enc-option-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--danger); flex-shrink: 0; }
+
+.enc-avatar {
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  background: var(--primary);
+  color: var(--surface);
+  font-weight: 800;
+  font-size: 14px;
+}
+.enc-avatar.sm {
+  width: 32px;
+  height: 32px;
+  font-size: 12px;
+  background: var(--primary-soft);
+  color: var(--primary);
+}
+
+.enc-selected {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  background: var(--primary-soft);
+  border-radius: 12px;
+}
+.enc-selected-main { flex: 1; min-width: 0; }
+.enc-selected-main strong { display: block; font-size: 14.5px; }
+.enc-selected-main span { display: block; font-size: 13px; font-weight: 400; color: var(--text-muted); }
+
+/* ---------- Allergy alert ---------- */
+.enc-alert {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  border-radius: var(--radius);
+  background: var(--danger-soft);
+  border: 1px solid var(--danger-soft);
+  color: var(--danger-ink);
+}
+.enc-alert svg { color: var(--danger); flex-shrink: 0; }
+.enc-alert strong { display: block; font-size: 14px; }
+.enc-alert span { font-size: 13.5px; color: var(--danger-ink); font-weight: 400; }
+
+.enc-message { margin: 0; font-weight: 600; font-size: 14px; }
+.enc-message.success { color: var(--success); }
+.enc-message.error { color: var(--danger); }
+
+/* ---------- List ---------- */
+.enc-empty { color: var(--text-muted); padding: 20px 0; text-align: center; }
+.enc-list { list-style: none; margin: 0; padding: 0; }
+.enc-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 11px 0;
+  border-bottom: 1px solid var(--border);
+}
+.enc-row:last-child { border-bottom: none; }
+.enc-row-main { flex: 1; min-width: 0; }
+.enc-row-main strong { display: block; font-size: 14.5px; }
+.enc-meta {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 2px;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+.enc-complaint { display: block; margin-top: 4px; font-size: 13.5px; }
+.enc-details {
+  margin-top: 8px;
+  padding: 10px 12px;
+  background: var(--surface-sunken);
+  border-radius: 10px;
+}
+.enc-details p { margin: 3px 0; font-size: 13px; }
+
+@media (max-width: 1000px) {
+  .enc-layout { grid-template-columns: 1fr; }
+}
+@media (max-width: 600px) {
+  .enc-grid,
+  .enc-grid-2 { grid-template-columns: 1fr; }
+}
+/* ---- Phase 2: prescription box linked to stock, follow-up link ---- */
+.enc-rx { display: flex; flex-direction: column; gap: 10px; }
+/* Prescription: medicine + quantity on the first line, dose / frequency / days on the second,
+   the button under them – everything stays inside the card (fields may shrink: min-width 0). */
+.enc-rx-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); align-items: end; }
+.enc-rx-grid > * { min-width: 0; }
+.enc-rx-grid input,
+.enc-rx-grid select { width: 100%; min-width: 0; }
+.enc-rx-grid > :nth-child(1) { grid-column: span 4; }
+.enc-rx-grid > :nth-child(2) { grid-column: span 2; }
+.enc-rx-grid > :nth-child(3),
+.enc-rx-grid > :nth-child(4),
+.enc-rx-grid > :nth-child(5) { grid-column: span 2; }
+.enc-rx-add { grid-column: 1 / -1; justify-self: end; white-space: nowrap; }
+.enc-rx-warning { display: block; padding: 8px 12px; border-radius: 8px; background: var(--sun-soft); }
+.enc-rx-list { margin: 0; padding-left: 18px; font-size: 13px; line-height: 2; }
+.enc-rx-list .badge { margin-left: 8px; }
+.enc-rx-list .enc-link { margin-left: 10px; }
+.enc-followup-link { margin: 8px 0 0; padding: 8px 12px; border-radius: 8px; background: var(--lagoon-soft); color: var(--lagoon-ink); font-size: 13px; }
+@media (max-width: 600px) {
+  .enc-rx-grid > :nth-child(n) { grid-column: 1 / -1; }
+  .enc-rx-add { justify-self: stretch; }
+}
+
+/* ---- Fix: the sticky patient bar stays BELOW the top bar (it used to cover the page title) ---- */
+.enc-patient-bar { top: 65px; z-index: 5; }
+@media (max-width: 900px) { .enc-patient-bar { top: 61px; } }
+
+/* Where the patient will see the follow-up (room login of the hotel guest) */
+.enc-reach {
+  margin: 0;
+  padding: 9px 12px;
+  border-radius: 10px;
+  font-size: 13.5px;
+  line-height: 1.45;
+  background: var(--info-soft);
+  color: var(--ink);
+}
+
+.enc-reach.is-success {
+  background: var(--palm-soft);
+  color: var(--palm-ink);
+}
+
+.enc-reach.is-warning {
+  background: var(--danger-soft);
+  color: var(--danger-ink);
+}
+
+/* Nurse: diagnosis and treatment are the doctor's (clinical feedback, Dec 2026) */
+.enc-note { margin: 0; padding: 10px 12px; border-radius: 10px; background: var(--surface-sunken); color: var(--ink-muted); font-size: 13.5px; }

@@ -1,0 +1,64 @@
+name: CI
+
+# Runs ONCE per pull request (and once when it is merged into main).
+# Before: "push: branches: ['**']" + "pull_request" ran every check twice on a PR.
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+# A new push to the same PR cancels the old, still running check
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  frontend:
+    name: Frontend – tests + build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v6
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run tests
+        run: npm test -- --watchAll=false
+
+      # CI=true (set by GitHub) turns every build warning into an error
+      - name: Build project
+        run: npm run build
+
+  backend:
+    name: Backend – mvn test
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v6
+
+      - name: Setup Java 21
+        uses: actions/setup-java@v5
+        with:
+          distribution: 'temurin'
+          java-version: '21'
+          cache: 'maven'
+
+      # Tests use the in-memory H2 database (src/test/resources), so no secrets are needed
+      - name: Run tests
+        run: |
+          chmod +x mvnw
+          ./mvnw -B test
